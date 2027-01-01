@@ -31,6 +31,52 @@ import os
 load_dotenv()
 
 app = Flask(__name__)
+
+# Secure hosted demonstration
+import hmac
+from flask import Response
+
+
+@app.before_request
+def protect_hosted_demo():
+    hosted = os.getenv("RENDER") == "true"
+    password = os.getenv("DEMO_PASSWORD", "")
+
+    if not hosted and not password:
+        return None
+
+    if not password:
+        return Response(
+            "Demo access is not configured.",
+            status=503
+        )
+
+    auth = request.authorization
+
+    if auth and auth.type == "basic":
+        valid_user = hmac.compare_digest(
+            (auth.username or "").encode("utf-8"),
+            b"judge"
+        )
+
+        valid_password = hmac.compare_digest(
+            (auth.password or "").encode("utf-8"),
+            password.encode("utf-8")
+        )
+
+        if valid_user and valid_password:
+            return None
+
+    return Response(
+        "ScamSathi AI - Authorized Demo Access",
+        status=401,
+        headers={
+            "WWW-Authenticate":
+                'Basic realm="ScamSathi AI Demo"',
+            "Cache-Control": "no-store"
+        }
+    )
+
 initialize_database()
 
 app.config["MAX_CONTENT_LENGTH"] = 128 * 1024
