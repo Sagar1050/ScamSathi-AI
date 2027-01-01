@@ -32,6 +32,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
+
 # Secure hosted demonstration
 import hmac
 from flask import Response
@@ -76,6 +77,7 @@ def protect_hosted_demo():
             "Cache-Control": "no-store"
         }
     )
+
 
 initialize_database()
 
