@@ -1,0 +1,111 @@
+.alert-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.alert-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+}
+
+.alert-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.alert-brand {
+    color: var(--primary);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.alert-card h1 {
+    font-size: clamp(24px, 5vw, 34px);
+    margin: 15px 0;
+}
+
+.alert-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.alert-card .alert-demo-notice {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.alert-risk-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 22px;
+    border-radius: 14px;
+    margin: 25px 0;
+}
+
+.alert-risk-box h2 {
+    color: #f87171;
+    margin: 10px 0;
+}
+
+#alertRiskScore {
+    font-size: 30px;
+    color: #f87171;
+}
+
+.alert-response-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.alert-response-buttons button {
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.alert-response-buttons button:hover:not(:disabled) {
+    background: rgba(45, 212, 191, 0.18);
+}
+
+.alert-response-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.alert-privacy-note {
+    font-size: 12px;
+}
+
+.alert-card a {
+    color: var(--primary);
+}
+
+#alertDetails[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .alert-card {
+        padding: 24px;
+    }
+}

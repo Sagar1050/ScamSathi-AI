@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Trusted Contact Invitation | ScamSathi AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/invitation.css') }}">
+
+</head>
+
+<body>
+
+    <main class="invitation-container">
+
+        <section class="invitation-card">
+
+            <div class="invitation-icon">🛡️</div>
+
+            <span class="invitation-label">
+                SCAMSATHI AI
+            </span>
+
+            <h1>Trusted Contact Invitation</h1>
+
+            <p class="simulation-notice">
+                DEMONSTRATION MODE — No real SMS or
+                identity verification is performed.
+            </p>
+
+            <p id="invitationMessage" role="status">
+                Loading invitation...
+            </p>
+
+            <div id="invitationDetails" hidden>
+
+                <h2 id="recipientName"></h2>
+
+                <p>
+                    You have been invited to participate
+                    in a simulated trusted safety network.
+                </p>
+
+                <div class="invitation-information">
+
+                    <h3>Your role</h3>
+
+                    <p>
+                        Help someone recognize suspicious
+                        conversations, pause risky financial
+                        decisions and independently verify
+                        unexpected requests.
+                    </p>
+
+                    <p>
+                        Participation is voluntary.
+                        You may decline this invitation.
+                    </p>
+
+                </div>
+
+                <div class="invitation-actions">
+
+                    <button id="acceptButton"
+                            type="button">
+                        Accept Demo Invitation
+                    </button>
+
+                    <button id="declineButton"
+                            type="button">
+                        Decline Invitation
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="invitation-footer">
+                Recognize Manipulation. Pause.
+                Reach Someone You Trust.
+            </p>
+
+            <a href="/">Return to ScamSathi AI</a>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/invitation.js') }}">
+    </script>
+
+</body>
+</html>

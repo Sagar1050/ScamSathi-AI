@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trusted Contacts | ScamSathi AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/trusted_contacts.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🛡️</span>
+            ScamSathi AI
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/#analyse">Analyse</a>
+
+            <a href="/trusted-contacts">Trusted Contacts</a>
+
+            <a href="/#emergency">Emergency</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="trusted-hero">
+
+        <span class="trusted-label">
+            HUMAN-CENTRED PROTECTION
+        </span>
+
+        <h1>Your Trusted Safety Network</h1>
+
+        <p>
+            Connect with people you trust.
+            Take a safer decision before responding
+            to suspicious requests.
+        </p>
+
+    </section>
+
+
+    <!-- MAIN SECTION -->
+
+    <main class="trusted-container">
+
+        <!-- CONTACT REGISTRATION -->
+
+        <section class="trusted-card">
+
+            <div class="trusted-card-header">
+
+                <span class="trusted-card-icon">👤</span>
+
+                <h2>Add a Trusted Contact</h2>
+
+                <p>
+                    Choose someone you trust to support
+                    you during potentially risky situations.
+                </p>
+
+            </div>
+
+
+            <form id="trustedContactForm">
+
+                <!-- CONTACT NAME -->
+
+                <div class="trusted-form-group">
+
+                    <label for="contactName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        placeholder="Enter contact name"
+                        minlength="2"
+                        maxlength="80"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="trusted-form-group">
+
+                    <label for="contactPhone">
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contactPhone"
+                        name="phone"
+                        placeholder="Enter Indian mobile number"
+                        maxlength="20"
+                        required
+                    >
+
+                    <small>
+                        Supports Indian mobile numbers
+                        with or without +91.
+                    </small>
+
+                </div>
+
+
+                <!-- RELATIONSHIP -->
+
+                <div class="trusted-form-group">
+
+                    <label for="relationship">
+                        Relationship
+                    </label>
+
+                    <select
+                        id="relationship"
+                        name="relationship"
+                        required
+                    >
+
+                        <option value="">
+                            Select relationship
+                        </option>
+
+                        <option value="Parent">Parent</option>
+
+                        <option value="Sibling">Sibling</option>
+
+                        <option value="Friend">Friend</option>
+
+                        <option value="Spouse">Spouse</option>
+
+                        <option value="Relative">Relative</option>
+
+                        <option value="Guardian">Guardian</option>
+
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CONSENT -->
+
+                <div class="trusted-consent-box">
+
+                    <label for="contactConsent">
+
+                        <input
+                            type="checkbox"
+                            id="contactConsent"
+                            name="consent"
+                            required
+                        >
+
+                        <span>
+                            I consent to registering this
+                            person as a trusted contact.
+                        </span>
+
+                    </label>
+
+                    <p>
+                        The contact must separately accept
+                        the invitation before receiving
+                        safety alerts.
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+                    type="submit"
+                    class="trusted-submit-btn"
+                    id="addContactButton"
+                >
+
+                    Add Trusted Contact
+                    <button
+                    type="button"
+                    id="cancelEditButton"
+                    class="contact-remove-btn"
+                    hidden
+>
+    Cancel Editing
+</button>
+
+                </button>
+
+            </form>
+
+
+            <!-- REGISTRATION STATUS -->
+
+            <div
+                id="contactStatus"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- CONTACT PREVIEW -->
+
+        <section class="trusted-card">
+
+            <div class="trusted-card-header">
+
+                <span class="trusted-card-icon">🤝</span>
+
+                <h2>Your Trusted Contacts</h2>
+
+                <p>
+                    View your trusted contact details
+                    and verification status.
+                </p>
+
+            </div>
+
+            <div id="trustedContactsList">
+
+                <div class="empty-contacts">
+
+                    <span>👥</span>
+
+                    <h3>No contacts added yet</h3>
+
+                    <p>
+                        Add a trusted contact using
+                        the registration form.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="prototype-note">
+    Contacts are saved locally in SQLite.
+    Contact verification and notification delivery
+    are not yet available.
+    Use fictional contact details during prototype testing.
+</p>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="trusted-information">
+
+            <h2>How Trusted Contact Protection Works</h2>
+
+            <div class="trusted-steps">
+
+                <article class="trusted-step">
+
+                    <span>01</span>
+
+                    <h3>Add a Trusted Person</h3>
+
+                    <p>
+                        Choose a family member,
+                        friend or guardian.
+                    </p>
+
+                </article>
+
+
+                <article class="trusted-step">
+
+                    <span>02</span>
+
+                    <h3>Verify and Accept</h3>
+
+                    <p>
+                        Your trusted contact accepts
+                        the invitation before receiving alerts.
+                    </p>
+
+                </article>
+
+
+                <article class="trusted-step">
+
+                    <span>03</span>
+
+                    <h3>Detect Manipulation</h3>
+
+                    <p>
+                        ScamSathi AI identifies potentially
+                        suspicious manipulation patterns.
+                    </p>
+
+                </article>
+
+
+                <article class="trusted-step">
+
+                    <span>04</span>
+
+                    <h3>Reach Someone You Trust</h3>
+
+                    <p>
+                        With your permission, send a safety
+                        alert and request assistance.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>ScamSathi AI</h3>
+
+        <p>
+            Recognize Manipulation.
+            Pause.
+            Reach Someone You Trust.
+        </p>
+
+        <p>
+            Team Innovate X | Garden City University
+        </p>
+
+        <p>
+            Educational prototype — not an emergency service.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/trusted_contacts.js') }}"></script>
+
+</body>
+
+</html>

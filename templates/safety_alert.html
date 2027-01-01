@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Safety Alert | ScamSathi AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/safety_alert.css') }}">
+
+</head>
+
+<body>
+
+    <main class="alert-container">
+
+        <section class="alert-card">
+
+            <div class="alert-icon">🚨</div>
+
+            <span class="alert-brand">
+                SCAMSATHI AI
+            </span>
+
+            <h1>Trusted Contact Safety Alert</h1>
+
+            <p class="alert-demo-notice">
+                DEMONSTRATION MODE — No external
+                notification has been delivered.
+            </p>
+
+            <p id="alertMessage" role="status">
+                Loading safety alert...
+            </p>
+
+            <div id="alertDetails" hidden>
+
+                <h2 id="alertRecipient"></h2>
+
+                <p>
+                    Someone in your simulated trusted
+                    safety network has requested assistance.
+                </p>
+
+                <div class="alert-risk-box">
+
+                    <span>Detected Risk Level</span>
+
+                    <h2>HIGH RISK</h2>
+
+                    <strong id="alertRiskScore"></strong>
+
+                    <p>
+                        This score is a heuristic warning,
+                        not proof of fraud.
+                    </p>
+
+                </div>
+
+                <h3>Choose a safety response</h3>
+
+                <div class="alert-response-buttons">
+
+                    <button type="button"
+                            data-response="stop">
+
+                        Please stop the transaction.
+                        I will contact you.
+
+                    </button>
+
+                    <button type="button"
+                            data-response="verify">
+
+                        Please independently verify
+                        the caller's identity.
+
+                    </button>
+
+                    <button type="button"
+                            data-response="protect">
+
+                        Do not share money, OTPs
+                        or banking information.
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="alert-privacy-note">
+                The original conversation and sensitive
+                financial information are not included
+                in this alert.
+            </p>
+
+            <a href="/">
+                Return to ScamSathi AI
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/safety_alert.js') }}">
+    </script>
+
+</body>
+
+</html>

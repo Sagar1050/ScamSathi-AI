@@ -1,0 +1,110 @@
+.invitation-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.invitation-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    text-align: center;
+}
+
+.invitation-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.invitation-label {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.invitation-card h1 {
+    font-size: clamp(24px, 5vw, 34px);
+    margin: 15px 0;
+}
+
+.invitation-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.invitation-card h2 {
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+.invitation-information {
+    text-align: left;
+    background: var(--background);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.invitation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.invitation-actions button {
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#acceptButton {
+    background: var(--primary);
+    color: #081321;
+    border: none;
+}
+
+#declineButton {
+    background: transparent;
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+.invitation-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.invitation-card .simulation-notice {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.invitation-card a {
+    color: var(--primary);
+}
+
+.invitation-footer {
+    font-size: 13px;
+}
+
+#invitationDetails[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .invitation-card {
+        padding: 24px;
+    }
+}
